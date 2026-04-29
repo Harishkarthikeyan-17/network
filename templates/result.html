@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result - TrustShield</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --primary-color: #3b82f6;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            
+            /* Risk Colors */
+            --low-risk: #10b981;
+            --medium-risk: #f59e0b;
+            --high-risk: #ef4444;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: var(--surface-color);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 550px;
+            border: 1px solid var(--border-color);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+
+        .risk-card {
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            border: 2px solid transparent;
+        }
+
+        .risk-LOW {
+            background-color: rgba(16, 185, 129, 0.1);
+            border-color: var(--low-risk);
+        }
+        
+        .risk-MEDIUM {
+            background-color: rgba(245, 158, 11, 0.1);
+            border-color: var(--medium-risk);
+        }
+        
+        .risk-HIGH {
+            background-color: rgba(239, 68, 68, 0.1);
+            border-color: var(--high-risk);
+        }
+
+        .risk-level-title {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+        
+        .risk-LOW .risk-value { color: var(--low-risk); }
+        .risk-MEDIUM .risk-value { color: var(--medium-risk); }
+        .risk-HIGH .risk-value { color: var(--high-risk); }
+
+        .risk-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .action-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-box {
+            background-color: rgba(15, 23, 42, 0.5);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .reasons-section {
+            background-color: rgba(15, 23, 42, 0.5);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .reasons-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .reasons-list {
+            margin: 0;
+            padding-left: 1.5rem;
+            color: var(--text-muted);
+        }
+        
+        .reasons-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-back {
+            display: block;
+            text-align: center;
+            width: 100%;
+            padding: 1rem;
+            background-color: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.2s;
+            box-sizing: border-box;
+        }
+
+        .btn-back:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        .info-msg {
+            margin-top: 2rem;
+            padding: 1rem;
+            background-color: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid var(--primary-color);
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Analysis Result</h1>
+    
+    <div class="risk-card risk-{{ risk }}">
+        <div class="risk-level-title">Risk Level</div>
+        <div class="risk-value">{{ risk }}</div>
+        <div class="action-text">{{ action }}</div>
+    </div>
+    
+    <div class="stats-grid">
+        <div class="stat-box">
+            <div class="stat-label">Rule Score</div>
+            <div class="stat-value">{{ rule_score }}</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">ML Prob (%)</div>
+            <div class="stat-value">{{ ml_prob }}%</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">Final Score</div>
+            <div class="stat-value">{{ final_score }}</div>
+        </div>
+    </div>
+    
+    <div class="reasons-section">
+        <div class="reasons-title">Detected Flags & Reasons</div>
+        {% if reasons %}
+            <ul class="reasons-list">
+                {% for reason in reasons %}
+                    <li>{{ reason }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p style="color: var(--text-muted); font-size: 0.9rem; font-style: italic; margin: 0;">No significant risk factors detected based on rules.</p>
+        {% endif %}
+    </div>
+    
+    <a href="/" class="btn-back">Analyze Another Session</a>
+    
+    <div class="info-msg">
+        <strong>System Note:</strong> This system uses a hybrid ML + rule-based approach. ML captures behavioral patterns while rules ensure reliability in edge cases.
+    </div>
+</div>
+
+</body>
+</html>

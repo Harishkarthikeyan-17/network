@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustShield - ML Fraud Detection System</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --primary-color: #3b82f6;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --accent-color: #10b981;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: var(--surface-color);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid var(--border-color);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background-color: rgba(15, 23, 42, 0.5);
+            color: var(--text-color);
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+        
+        input[type="number"]:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            margin-right: 0.75rem;
+            width: 1.2rem;
+            height: 1.2rem;
+            accent-color: var(--primary-color);
+        }
+        
+        .checkbox-group label {
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover {
+            background-color: #2563eb;
+        }
+        
+        .btn-submit:active {
+            transform: translateY(2px);
+        }
+        
+        .info-msg {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid var(--primary-color);
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>TrustShield</h1>
+    <p class="subtitle">ML Fraud Detection System</p>
+    
+    <form action="/analyze" method="POST">
+        <div class="form-group">
+            <label for="returns">Returns (0-6)</label>
+            <input type="number" id="returns" name="returns" min="0" max="6" value="0" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="inr_claims">INR Claims (0-4)</label>
+            <input type="number" id="inr_claims" name="inr_claims" min="0" max="4" value="0" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="shared_ip_users">Shared IP Users (1-5)</label>
+            <input type="number" id="shared_ip_users" name="shared_ip_users" min="1" max="5" value="1" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="ip_inr_total">IP INR Total (0-6)</label>
+            <input type="number" id="ip_inr_total" name="ip_inr_total" min="0" max="6" value="0" required>
+        </div>
+        
+        <div class="checkbox-group">
+            <input type="checkbox" id="location_mismatch" name="location_mismatch">
+            <label for="location_mismatch">Location Mismatch</label>
+        </div>
+        
+        <div class="checkbox-group">
+            <input type="checkbox" id="shared_device" name="shared_device">
+            <label for="shared_device">Shared Device</label>
+        </div>
+        
+        <button type="submit" class="btn-submit">Analyze Risk</button>
+    </form>
+    
+    <div class="info-msg">
+        <strong>Note:</strong> This system uses a hybrid ML + rule-based approach. ML captures behavioral patterns while rules ensure reliability in edge cases.
+    </div>
+</div>
+
+</body>
+</html>
